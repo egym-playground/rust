@@ -1,5 +1,5 @@
 use crate::json::ToJson;
-use crate::spec::Target;
+use crate::spec::{Arch, Target, TargetTuple};
 
 #[test]
 fn report_unused_fields() {
@@ -39,4 +39,13 @@ fn custom_arch_propagates_from_json() {
         let serialized = target.to_json();
         assert_eq!(serialized["arch"], "customarch");
     });
+}
+
+#[test]
+fn builtin_mcs51_target_is_registered() {
+    let target = Target::expect_builtin(&TargetTuple::from_tuple("mcs51-unknown-none-elf"));
+
+    assert_eq!(target.arch, Arch::Mcs51);
+    assert_eq!(target.llvm_target, "mcs51-unknown-none-elf");
+    assert_eq!(target.pointer_width, 16);
 }

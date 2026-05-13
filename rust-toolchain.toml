@@ -1,0 +1,7 @@
+# Pinned nightly toolchain for the mcs51-unknown-none-elf Tier 3 target work.
+#
+# Building rustc_target requires nightly features. Use:
+#   RUSTC_BOOTSTRAP=1 CFG_RELEASE="1.97.0-nightly" cargo +nightly build -p rustc_target
+#   RUSTC_BOOTSTRAP=1 CFG_RELEASE="1.97.0-nightly" cargo +nightly test  -p rustc_target
+[toolchain]
+channel = "nightly-2026-05-10"

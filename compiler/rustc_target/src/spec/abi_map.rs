@@ -57,6 +57,7 @@ impl AbiMap {
             }),
             Arch::Avr => ArchKind::Avr,
             Arch::LoongArch32 | Arch::LoongArch64 => ArchKind::LoongArch,
+            Arch::Mcs51 => ArchKind::Other,
             Arch::Msp430 => ArchKind::Msp430,
             Arch::Nvptx64 => ArchKind::Nvptx,
             Arch::RiscV32 | Arch::RiscV64 => ArchKind::Riscv,
