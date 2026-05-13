@@ -1463,6 +1463,7 @@ supported_targets! {
     ("loongarch64-unknown-linux-musl", loongarch64_unknown_linux_musl),
     ("m68k-unknown-linux-gnu", m68k_unknown_linux_gnu),
     ("m68k-unknown-none-elf", m68k_unknown_none_elf),
+    ("mcs51-unknown-none-elf", mcs51_unknown_none_elf),
     ("csky-unknown-linux-gnuabiv2", csky_unknown_linux_gnuabiv2),
     ("csky-unknown-linux-gnuabiv2hf", csky_unknown_linux_gnuabiv2hf),
     ("mips-unknown-linux-gnu", mips_unknown_linux_gnu),
@@ -1904,6 +1905,7 @@ crate::target_spec_enum! {
         LoongArch32 = "loongarch32",
         LoongArch64 = "loongarch64",
         M68k = "m68k",
+        Mcs51 = "mcs51",
         Mips = "mips",
         Mips32r6 = "mips32r6",
         Mips64 = "mips64",
@@ -1941,6 +1943,7 @@ impl Arch {
             Self::LoongArch32 => sym::loongarch32,
             Self::LoongArch64 => sym::loongarch64,
             Self::M68k => sym::m68k,
+            Self::Mcs51 => rustc_span::Symbol::intern("mcs51"),
             Self::Mips => sym::mips,
             Self::Mips32r6 => sym::mips32r6,
             Self::Mips64 => sym::mips64,
@@ -1971,7 +1974,7 @@ impl Arch {
         match self {
             AArch64 | RiscV32 | RiscV64 => true,
             AmdGpu | Arm | Arm64EC | Avr | Bpf | CSky | Hexagon | LoongArch32 | LoongArch64
-            | M68k | Mips | Mips32r6 | Mips64 | Mips64r6 | Msp430 | Nvptx64 | PowerPC
+            | M68k | Mcs51 | Mips | Mips32r6 | Mips64 | Mips64r6 | Msp430 | Nvptx64 | PowerPC
             | PowerPC64 | S390x | Sparc | Sparc64 | SpirV | Wasm32 | Wasm64 | X86 | X86_64
             | Xtensa | Other(_) => false,
         }
@@ -2248,7 +2251,7 @@ impl Target {
             // - Check that calling c-variadic functions defined in Rust can be called from C.
             // For most targets `tests/run-make/c-link-to-rust-va-list-fn` can be used here.
             // For no_std targets a manual setup may be needed.
-            Sparc | Avr | M68k | Msp430 => {
+            Sparc | Avr | M68k | Mcs51 | Msp430 => {
                 CVariadicStatus::Unstable { feature: sym::c_variadic_experimental_arch }
             }
 
@@ -3839,6 +3842,7 @@ impl Target {
             }
             Arch::Sparc64 => (Architecture::Sparc64, None),
             Arch::Avr => (Architecture::Avr, None),
+            Arch::Mcs51 => return None,
             Arch::Msp430 => (Architecture::Msp430, None),
             Arch::Hexagon => (Architecture::Hexagon, None),
             Arch::Xtensa => (Architecture::Xtensa, None),
